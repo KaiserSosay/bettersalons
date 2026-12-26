@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="BetterSalons is the booking guide where salons list their real openings and real prices, guests book direct with the salon, and salons pay zero commission. Opening first in Dallas Fort Worth, then Miami, Houston, and Atlanta." />
+    <link rel="canonical" href="https://www.bettersalons.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BetterSalons" />
+    <meta property="og:title" content="BetterSalons — Real Openings. Real Prices. Book Direct." />
+    <meta property="og:description" content="Salons list their real openings and real prices. Guests book direct with the salon. Salons pay zero commission. Dallas Fort Worth first, then Miami, Houston, and Atlanta." />
+    <meta property="og:url" content="https://www.bettersalons.com/" />
+    <meta property="og:image" content="https://www.bettersalons.com/images/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A stylist at work in a bright salon treatment room" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BetterSalons — Real Openings. Real Prices. Book Direct." />
+    <meta name="twitter:description" content="Salons list their real openings and real prices. Guests book direct with the salon. Salons pay zero commission." />
+    <meta name="twitter:image" content="https://www.bettersalons.com/images/og.jpg" />
+    <meta name="twitter:image:alt" content="A stylist at work in a bright salon treatment room" />
+    <link rel="icon" href="data:," />
+    <title>BetterSalons — Real Openings, Real Prices, Book Direct</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="images/hero.webp" fetchpriority="high" />
+    <style>
+      :root {
+        --cream: #efe6cc;
+        --parchment: #f4edd9;
+        --sand: #e3d5b8;
+        --sand-50: color-mix(in srgb, #e3d5b8 50%, #efe6cc);
+        --stone: #c9b48c;
+        --espresso: #2b1a12;
+        --cocoa: #57453a;
+        --wine: #5e1224;
+        --wine-deep: #47101e;
+        --sage: #7a8471;
+        --sage-soft: #d9dcc9;
+        --arch: 999px 999px 18px 18px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--espresso);
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      img { display: block; max-width: 100%; }
+      a { color: inherit; }
+      .wrap { max-width: 80rem; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+      @media (min-width: 768px) { .wrap { padding-left: 2.5rem; padding-right: 2.5rem; } }
+      section { padding-top: 6rem; padding-bottom: 6rem; }
+      @media (min-width: 1024px) { section { padding-top: 7.5rem; padding-bottom: 7.5rem; } }
+      .sand { background: var(--sand-50); }
+
+      .label {
+        font-family: "Anton", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-size: 0.8125rem;
+        color: var(--wine);
+        margin: 0 0 1.25rem;
+      }
+      h1, h2, h3 {
+        font-family: "Anton", sans-serif;
+        text-transform: uppercase;
+        font-weight: 400;
+        margin: 0;
+      }
+      h2 { font-size: clamp(2.1rem, 5vw, 3.9rem); line-height: 1.02; letter-spacing: 0.01em; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 0.6rem;
+        font-family: "Anton", sans-serif; text-transform: uppercase;
+        letter-spacing: 0.16em; font-size: 0.875rem; text-decoration: none;
+        padding: 0.9rem 1.6rem; min-height: 3rem; cursor: pointer;
+        border: 1.5px solid transparent; background: none;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+      .btn-wine { background: var(--wine); color: var(--parchment); border-color: var(--wine); }
+      .btn-wine:hover { background: var(--wine-deep); border-color: var(--wine-deep); }
+      .btn-outline-parchment { border-color: var(--parchment); color: var(--parchment); }
+      .btn-outline-parchment:hover { background: var(--parchment); color: var(--espresso); }
+      .btn-outline-cta:hover { color: var(--wine); }
+      .btn-outline-wine { border-color: var(--wine); color: var(--wine); padding: 0; overflow: hidden; gap: 0; }
+      .btn-outline-wine .btn-text { padding: 0.9rem 0.4rem 0.9rem 1.6rem; }
+      .btn-outline-wine .btn-arrow { background: var(--wine); color: var(--parchment); padding: 0.9rem 1.1rem; align-self: stretch; display: inline-flex; align-items: center; }
+      .btn-outline-wine:hover { background: var(--wine); color: var(--parchment); }
+
+      /* Header */
+      .site-header {
+        position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+        padding-top: 1.5rem;
+      }
+      .site-header .wrap { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+      .brand {
+        font-family: "Anton", sans-serif; text-transform: uppercase;
+        letter-spacing: 0.14em; font-size: 1.375rem; color: var(--parchment);
+        text-decoration: none; line-height: 1.1; padding: 0.5rem 0;
+      }
+      .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.85rem; }
+      .header-meta {
+        text-align: right; color: var(--parchment); font-size: 0.8125rem;
+        line-height: 1.5; letter-spacing: 0.04em; margin: 0;
+      }
+      .header-right .btn { padding: 0.65rem 1.25rem; min-height: 2.75rem; }
+
+      /* Hero */
+      .hero {
+        position: relative; min-height: 100svh; padding: 0;
+        display: flex; flex-direction: column; justify-content: flex-end;
+        background: var(--espresso);
+      }
+      .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .hero::after { content: ""; position: absolute; inset: 0; background: rgba(43, 26, 18, 0.35); }
+      .hero-inner { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; justify-content: center; padding: 8rem 1.25rem 2rem; }
+      .hero h1 {
+        color: var(--parchment); text-align: center;
+        font-size: clamp(3.4rem, 19vw, 9.5rem); line-height: 0.95; letter-spacing: 0.01em;
+      }
+      .hero h1 span { display: block; }
+      .hero-bar {
+        position: relative; z-index: 2;
+        display: flex; flex-direction: column; gap: 1.25rem;
+        padding-bottom: 2.5rem;
+      }
+      .hero-bar p { color: var(--parchment); max-width: 24rem; margin: 0; font-size: 1rem; }
+      @media (min-width: 768px) {
+        .hero-bar { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+      }
+
+      /* Story */
+      .story { position: relative; overflow: hidden; }
+      .story-col { max-width: 44rem; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+      .story-col p.body { color: var(--cocoa); margin: 1.75rem 0 2.25rem; font-size: 1.125rem; }
+      .polaroid {
+        position: absolute; width: 11.5rem; background: var(--parchment);
+        padding: 0.6rem 0.6rem 1.6rem; box-shadow: 0 18px 40px rgba(43,26,18,0.18);
+        display: none; z-index: 1;
+      }
+      .polaroid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+      @media (min-width: 1100px) {
+        .polaroid { display: block; }
+        .pol-tl { top: 4.5rem; left: 2.5rem; transform: rotate(-6deg); }
+        .pol-tr { top: 4.5rem; right: 2.5rem; transform: rotate(3deg); }
+        .pol-bl { bottom: 4.5rem; left: 2.5rem; transform: rotate(2deg); }
+        .pol-br { bottom: 4.5rem; right: 2.5rem; transform: rotate(-3deg); }
+      }
+      .story-mobile-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 44rem; margin: 3rem auto 0; }
+      .story-mobile-photos figure { margin: 0; background: var(--parchment); padding: 0.5rem 0.5rem 1.25rem; box-shadow: 0 14px 30px rgba(43,26,18,0.15); }
+      .story-mobile-photos figure:first-child { transform: rotate(-3deg); }
+      .story-mobile-photos figure:last-child { transform: rotate(2deg); }
+      .story-mobile-photos img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+      @media (min-width: 1100px) { .story-mobile-photos { display: none; } }
+
+      /* Photo strip */
+      .strip { padding-top: 0; }
+      .strip-track {
+        display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+        padding: 0 1.25rem 0.5rem; -webkit-overflow-scrolling: touch;
+      }
+      .strip-track figure { margin: 0; flex: 0 0 78%; scroll-snap-align: start; }
+      .strip-track img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 14px; }
+      @media (min-width: 900px) {
+        .strip-track { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; max-width: 80rem; margin: 0 auto; padding: 0 2.5rem; }
+        .strip-track figure { flex: none; }
+      }
+
+      /* Promise cards */
+      .treat-intro { color: var(--cocoa); max-width: 40rem; margin: 1.5rem 0 3rem; font-size: 1.125rem; }
+      .treat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+      @media (min-width: 1024px) { .treat-grid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; } }
+      .treat-card { background: var(--parchment); border: 1px solid var(--stone); border-radius: 16px; overflow: hidden; }
+      .treat-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+      .treat-card .card-body { padding: 1.25rem 1.25rem 1.5rem; }
+      .treat-card h3 { font-size: 1.05rem; letter-spacing: 0.08em; line-height: 1.25; margin-bottom: 0.6rem; }
+      .treat-card p { color: var(--cocoa); margin: 0; font-size: 0.9375rem; line-height: 1.55; }
+      @media (max-width: 480px) { .treat-grid { grid-template-columns: 1fr; } }
+
+      /* Gallery */
+      .gallery-head { max-width: 46rem; }
+      .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 3rem; }
+      .gallery-grid figure { margin: 0; }
+      .gallery-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+      .gallery-grid .arch img { border-radius: var(--arch); }
+      .g-35 { aspect-ratio: 3/5; } .g-45 { aspect-ratio: 4/5; }
+      @media (min-width: 900px) {
+        .gallery-grid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+        .gallery-grid figure:nth-child(2) { margin-top: 3.5rem; }
+        .gallery-grid figure:nth-child(4) { margin-top: 3.5rem; }
+      }
+
+      /* Cities */
+      .hood-grid { display: grid; gap: 3rem; align-items: center; }
+      @media (min-width: 900px) { .hood-grid { grid-template-columns: 1fr 1.1fr; gap: 4.5rem; } }
+      .hood-photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--arch); }
+      .hood-group h3 { color: var(--wine); font-size: 1.125rem; letter-spacing: 0.16em; margin: 2rem 0 0.5rem; }
+      .hood-list { list-style: none; margin: 0; padding: 0; }
+      .hood-list li {
+        font-family: "Anton", sans-serif; text-transform: uppercase; letter-spacing: 0.1em;
+        font-size: 1.05rem; padding: 0.8rem 0; border-top: 1px solid var(--stone);
+      }
+      .hood-list li:last-child { border-bottom: 1px solid var(--stone); }
+      .hood-note { color: var(--cocoa); margin: 2rem 0 1.25rem; }
+      .pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+      .pill {
+        background: var(--sage-soft); color: var(--espresso);
+        font-family: "Anton", sans-serif; text-transform: uppercase; letter-spacing: 0.14em;
+        font-size: 0.8125rem; padding: 0.55rem 1.1rem; border-radius: 999px;
+      }
+
+      /* How it works */
+      .guide-grid { display: grid; gap: 1.5rem; margin-top: 3rem; }
+      @media (min-width: 900px) { .guide-grid { grid-template-columns: repeat(3, 1fr); } }
+      .guide-card { background: var(--parchment); border: 1px solid var(--stone); border-radius: 16px; padding: 2.25rem 2rem; }
+      .guide-num { font-family: "Anton", sans-serif; color: var(--sage); font-size: 3.25rem; line-height: 1; display: block; margin-bottom: 1.25rem; }
+      .guide-card h3 { font-size: 1.3rem; letter-spacing: 0.06em; line-height: 1.3; margin-bottom: 1rem; }
+      .guide-card p { color: var(--cocoa); margin: 0; font-size: 0.975rem; }
+
+      /* Claim */
+      .join-grid { display: grid; gap: 3.5rem; }
+      @media (min-width: 900px) { .join-grid { grid-template-columns: 1fr 1fr; gap: 4.5rem; } }
+      .join-copy p { color: var(--cocoa); font-size: 1.075rem; }
+      .form-card { background: var(--parchment); border: 1px solid var(--stone); border-radius: 18px; padding: 2rem 1.75rem; }
+      @media (min-width: 768px) { .form-card { padding: 2.5rem; } }
+      .field-label {
+        font-family: "Anton", sans-serif; text-transform: uppercase; letter-spacing: 0.16em;
+        font-size: 0.8125rem; color: var(--espresso); display: block; margin-bottom: 0.7rem;
+      }
+      .field { margin-bottom: 1.4rem; }
+      .field input, .field textarea, .field select {
+        width: 100%; font-family: "Archivo", sans-serif; font-size: 1rem; color: var(--espresso);
+        background: var(--cream); border: 1px solid var(--stone); border-radius: 10px;
+        padding: 0.85rem 1rem; min-height: 3rem;
+      }
+      .field textarea { resize: vertical; }
+      .field input:focus, .field textarea:focus, .field select:focus { outline: 2px solid var(--wine); outline-offset: 1px; }
+      .field-error { display: none; color: var(--wine); font-size: 0.9rem; font-weight: 600; margin: 0.5rem 0 0; }
+      .field-error.show { display: block; }
+      .submit-btn { width: 100%; justify-content: center; }
+      @media (min-width: 768px) { .submit-btn { width: auto; padding-left: 2.25rem; padding-right: 2.25rem; } }
+      .submit-btn:disabled { opacity: 0.65; cursor: wait; }
+      .success-panel { text-align: left; }
+      .success-panel h3 { font-size: 1.6rem; letter-spacing: 0.05em; margin-bottom: 1rem; }
+      .success-panel p { color: var(--cocoa); margin: 0 0 2rem; }
+
+      /* Final CTA */
+      .final-cta { background: var(--wine); color: var(--parchment); text-align: center; }
+      .final-cta h2 { font-size: clamp(2.8rem, 9vw, 7rem); line-height: 0.98; }
+      .final-cta p { max-width: 36rem; margin: 1.75rem auto 2.5rem; font-size: 1.125rem; }
+
+      /* Footer */
+      footer { background: var(--wine-deep); color: var(--parchment); padding: 4.5rem 0 0; }
+      .footer-grid { display: grid; gap: 2.5rem; padding-bottom: 3.5rem; }
+      @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+      .footer-brand { font-family: "Anton", sans-serif; text-transform: uppercase; letter-spacing: 0.12em; font-size: 1.5rem; margin: 0 0 1rem; }
+      .footer-dim { color: rgba(244, 237, 217, 0.8); margin: 0; max-width: 22rem; }
+      footer h3 { font-size: 0.9375rem; letter-spacing: 0.18em; margin-bottom: 1.1rem; }
+      .footer-links { list-style: none; margin: 0; padding: 0; }
+      .footer-links li { margin-bottom: 0.4rem; }
+      .footer-links a { color: rgba(244,237,217,0.85); text-decoration: none; display: inline-block; padding: 0.35rem 0; min-height: 2rem; }
+      .footer-links a:hover { color: var(--parchment); text-decoration: underline; }
+      .footer-bottom {
+        border-top: 1px solid rgba(244, 237, 217, 0.25);
+        padding: 1.5rem 0 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem;
+        justify-content: space-between; font-size: 0.9rem; color: rgba(244,237,217,0.85);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="#top">BetterSalons</a>
+        <div class="header-right">
+          <p class="header-meta">Dallas Fort Worth first<br />Miami · Houston · Atlanta next</p>
+          <a class="btn btn-wine" href="#claim">Claim your salon</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="top" aria-label="BetterSalons">
+        <img class="hero-bg" src="images/hero.webp" width="1024" height="1536" fetchpriority="high" alt="Sunlit salon treatment room with arched doorways, an olive tree, and a linen-dressed treatment bed" />
+        <div class="hero-inner">
+          <h1><span>Real openings.</span><span>Real prices.</span></h1>
+        </div>
+        <div class="wrap hero-bar">
+          <p>BetterSalons shows each salon's real openings and real prices, and every booking goes straight to the salon. No middleman, and zero commission to the salon.</p>
+          <a class="btn btn-outline-parchment" href="#claim">Claim your salon ↗</a>
+        </div>
+      </section>
+
+      <!-- STORY -->
+      <section class="story" aria-label="The BetterSalons promise">
+        <figure class="polaroid pol-tl"><img src="images/pol-a.webp" width="640" height="427" loading="lazy" alt="Esthetician giving a client a facial treatment" /></figure>
+        <figure class="polaroid pol-tr"><img src="images/pol-b.webp" width="574" height="1024" loading="lazy" alt="Lit spa candles beside folded towels" /></figure>
+        <figure class="polaroid pol-bl"><img src="images/pol-c.webp" width="640" height="427" loading="lazy" alt="A relaxing spa bath scene" /></figure>
+        <figure class="polaroid pol-br"><img src="images/pol-d.webp" width="640" height="427" loading="lazy" alt="A gua sha facial treatment in progress" /></figure>
+        <div class="wrap">
+          <div class="story-col">
+            <p class="label">The BetterSalons promise</p>
+            <h2>Booking that tells the truth</h2>
+            <p class="body">BetterSalons is a booking guide for salons and barbershops that plays it straight. The openings you see are the salon's real openings. The prices you see are the salon's real prices. When you book, you book direct with the salon itself, and the salon keeps every dollar, because BetterSalons charges salons zero commission.</p>
+            <a class="btn btn-outline-wine" href="#promise"><span class="btn-text">See the promise</span><span class="btn-arrow">→</span></a>
+          </div>
+          <div class="story-mobile-photos" aria-hidden="true">
+            <figure><img src="images/pol-a.webp" width="640" height="427" loading="lazy" alt="" /></figure>
+            <figure><img src="images/pol-b.webp" width="574" height="1024" loading="lazy" alt="" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHOTO STRIP -->
+      <section class="strip" aria-label="Scenes from salons">
+        <div class="strip-track">
+          <figure><img src="images/strip-1.webp" width="800" height="489" loading="lazy" alt="Salon treatment room seen through an arched doorway with plants framing a treatment bed" /></figure>
+          <figure><img src="images/strip-2.webp" width="800" height="450" loading="lazy" alt="Candlelit treatment room with rolled towels and an orchid" /></figure>
+          <figure><img src="images/strip-3.webp" width="800" height="754" loading="lazy" alt="Frosted serum bottles and a dropper resting on linen in warm sunlight" /></figure>
+          <figure><img src="images/strip-4.webp" width="800" height="800" loading="lazy" alt="Close-up of a relaxed client receiving a facial massage" /></figure>
+        </div>
+      </section>
+
+      <!-- PROMISE -->
+      <section class="sand" id="promise" aria-label="The promise">
+        <div class="wrap">
+          <p class="label">The promise</p>
+          <h2>Four things we never fudge</h2>
+          <p class="treat-intro">Every salon on BetterSalons is listed on the same four terms, in plain words, so you always know exactly what you are booking.</p>
+          <div class="treat-grid">
+            <article class="treat-card">
+              <img src="images/card-1.webp" width="800" height="533" loading="lazy" alt="Esthetician giving a client a signature facial, hands massaging the client's face" />
+              <div class="card-body">
+                <h3>Real Openings</h3>
+                <p>The chairs and hours you see are the salon's actual book, not a teaser. If a time is showing, the salon is ready to take it.</p>
+              </div>
+            </article>
+            <article class="treat-card">
+              <img src="images/card-2.webp" width="800" height="534" loading="lazy" alt="Client resting with eyes closed during a hydrating facial" />
+              <div class="card-body">
+                <h3>Real Prices</h3>
+                <p>The price on the page is the price the salon charges. No service fees stacked on top, and no surprises at the chair.</p>
+              </div>
+            </article>
+            <article class="treat-card">
+              <img src="images/card-3.webp" width="800" height="533" loading="lazy" alt="Esthetician applying a treatment mask with a brush" />
+              <div class="card-body">
+                <h3>Book Direct</h3>
+                <p>Your booking goes straight to the salon, the way walking in or calling always has. BetterSalons just makes the salon easier to find.</p>
+              </div>
+            </article>
+            <article class="treat-card">
+              <img src="images/card-4.webp" width="800" height="533" loading="lazy" alt="Client receiving a clarifying facial with a warm cloth on her face" />
+              <div class="card-body">
+                <h3>Zero Commission</h3>
+                <p>Salons pay no commission on bookings made here. What guests pay goes to the salon, all of it, every time.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section aria-label="Inside the salons">
+        <div class="wrap">
+          <div class="gallery-head">
+            <p class="label">Inside the salons</p>
+            <h2>The kind of chair you settle into</h2>
+          </div>
+          <div class="gallery-grid">
+            <figure class="arch"><img class="g-35" src="images/hero.webp" width="1024" height="1536" loading="lazy" alt="Treatment room viewed through a tall arched doorway with greenery on both sides" /></figure>
+            <figure><img class="g-45" src="images/strip-4.webp" width="800" height="800" loading="lazy" alt="Close-up of a relaxed client receiving a facial massage" /></figure>
+            <figure><img class="g-45" src="images/bench.webp" width="800" height="1203" loading="lazy" alt="Wooden bench with rolled white towels beside shelves of spa toiletries" /></figure>
+            <figure class="arch"><img class="g-35" src="images/strip-2.webp" width="800" height="450" loading="lazy" alt="Candlelit treatment room with rolled towels and an orchid" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- CITIES -->
+      <section class="sand" id="cities" aria-label="Where BetterSalons opens">
+        <div class="wrap hood-grid">
+          <div class="hood-photo">
+            <img src="images/strip-2.webp" width="800" height="450" loading="lazy" alt="Candlelit treatment room with rolled towels and an orchid" />
+          </div>
+          <div>
+            <p class="label">Where we open</p>
+            <h2>One city at a time, in order</h2>
+            <div class="hood-group">
+              <h3>First</h3>
+              <ul class="hood-list">
+                <li>Dallas Fort Worth</li>
+              </ul>
+            </div>
+            <div class="hood-group">
+              <h3>Next, in order</h3>
+              <ul class="hood-list">
+                <li>Miami</li>
+                <li>Houston</li>
+                <li>Atlanta</li>
+              </ul>
+            </div>
+            <p class="hood-note">Each city gets its own home at bettersalons.com/&lt;city&gt;, starting with bettersalons.com/dfw. Salon owners, claim your salon now, whichever city you are in, and you will be first to hear when your city opens.</p>
+            <div class="pills">
+              <span class="pill">Dallas Fort Worth</span>
+              <span class="pill">Miami</span>
+              <span class="pill">Houston</span>
+              <span class="pill">Atlanta</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section id="how" aria-label="How BetterSalons works">
+        <div class="wrap">
+          <p class="label">How it works</p>
+          <h2>Simple, the way booking should be</h2>
+          <div class="guide-grid">
+            <article class="guide-card">
+              <span class="guide-num">01</span>
+              <h3>Salons open their real book</h3>
+              <p>Each salon lists the openings it actually has and the prices it actually charges. BetterSalons shows them as they are, with nothing added and nothing hidden.</p>
+            </article>
+            <article class="guide-card">
+              <span class="guide-num">02</span>
+              <h3>Guests book direct</h3>
+              <p>Pick a time and book it with the salon itself. No middleman holding the appointment, and no markup for the trouble of booking it.</p>
+            </article>
+            <article class="guide-card">
+              <span class="guide-num">03</span>
+              <h3>Salons keep their money</h3>
+              <p>Because bookings are direct, salons pay zero commission on them. Fair prices stay possible when nobody takes a cut in the middle.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLAIM -->
+      <section class="sand" id="claim" aria-label="Claim your salon on BetterSalons">
+        <div class="wrap join-grid">
+          <div class="join-copy">
+            <p class="label">For salon owners</p>
+            <h2>Own a salon? Claim it.</h2>
+            <p>BetterSalons is opening city by city, starting with Dallas Fort Worth, then Miami, Houston, and Atlanta. Claim your salon now and your real openings and real prices will be ready the day your city opens.</p>
+            <p>It costs your salon nothing in commission. That is the whole idea: bookings that go straight to you, on the terms you set, with guests who found you because your book was honest.</p>
+            <p>Join the waitlist below and we will write to you as your city gets ready, with everything you need to open your listing.</p>
+          </div>
+          <div>
+            <div class="form-card" id="form-card">
+              <form id="claim-form" novalidate>
+                <div class="field">
+                  <label class="field-label" for="f-salon">Salon name</label>
+                  <input id="f-salon" name="salonName" type="text" placeholder="Your salon's name" required autocomplete="organization" />
+                  <p class="field-error" id="err-salon">Please add your salon's name.</p>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="f-owner">Owner name</label>
+                  <input id="f-owner" name="ownerName" type="text" placeholder="Your name" required autocomplete="name" />
+                  <p class="field-error" id="err-owner">Please add your name.</p>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="f-email">Email</label>
+                  <input id="f-email" name="email" type="email" placeholder="you@yoursalon.com" required autocomplete="email" />
+                  <p class="field-error" id="err-email">Please add a valid email address.</p>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="f-city">City</label>
+                  <select id="f-city" name="city">
+                    <option value="Dallas Fort Worth" selected>Dallas Fort Worth</option>
+                    <option value="Miami">Miami</option>
+                    <option value="Houston">Houston</option>
+                    <option value="Atlanta">Atlanta</option>
+                    <option value="Somewhere else">Somewhere else</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="f-phone">Phone <span style="letter-spacing: 0.04em;">(optional)</span></label>
+                  <input id="f-phone" name="phone" type="tel" placeholder="(555) 123-4567" autocomplete="tel" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="f-note">Anything we should know? <span style="letter-spacing: 0.04em;">(optional)</span></label>
+                  <textarea id="f-note" name="note" rows="4" placeholder="Two chairs, a barber station, and a loyal Saturday crowd…"></textarea>
+                </div>
+                <button type="submit" class="btn btn-wine submit-btn" id="submit-btn">Claim your salon ↗</button>
+              </form>
+              <div class="success-panel" id="success-panel" hidden>
+                <h3>You are on the list.</h3>
+                <p id="success-text"></p>
+                <button type="button" class="btn btn-outline-wine" id="add-another"><span class="btn-text">Add another</span><span class="btn-arrow">→</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <section class="final-cta" aria-label="Claim your salon">
+        <div class="wrap">
+          <h2>The direct way to book.</h2>
+          <p>BetterSalons is rolling out city by city: Dallas Fort Worth first, then Miami, Houston, and Atlanta. Own a salon? Claim it today and be ready when your city opens.</p>
+          <a class="btn btn-outline-parchment btn-outline-cta" href="#claim">Claim your salon ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <p class="footer-brand">BetterSalons</p>
+            <p class="footer-dim">The booking guide where salons list their real openings and real prices, and guests book direct. bettersalons.com</p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <ul class="footer-links">
+              <li><a href="#promise">The promise</a></li>
+              <li><a href="#cities">Cities</a></li>
+              <li><a href="#how">How it works</a></li>
+              <li><a href="#claim">Claim your salon</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>The promise</h3>
+            <p class="footer-dim">Real openings. Real prices. Book direct. Zero commission to the salon.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>BetterSalons by BSalons · Powered by Prevossa</span>
+          <span>Dallas Fort Worth · Miami · Houston · Atlanta</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var form = document.getElementById("claim-form");
+        var submitBtn = document.getElementById("submit-btn");
+        var successPanel = document.getElementById("success-panel");
+        var successText = document.getElementById("success-text");
+        var salonInput = document.getElementById("f-salon");
+        var ownerInput = document.getElementById("f-owner");
+        var emailInput = document.getElementById("f-email");
+        var cityInput = document.getElementById("f-city");
+        var phoneInput = document.getElementById("f-phone");
+        var noteField = document.getElementById("f-note");
+        var errSalon = document.getElementById("err-salon");
+        var errOwner = document.getElementById("err-owner");
+        var errEmail = document.getElementById("err-email");
+        var SUBMIT_LABEL = "Claim your salon ↗";
+
+        function emailLooksValid(value) {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var salon = salonInput.value.trim();
+          var owner = ownerInput.value.trim();
+          var email = emailInput.value.trim();
+          var valid = true;
+          errSalon.classList.toggle("show", !salon);
+          if (!salon) valid = false;
+          errOwner.classList.toggle("show", !owner);
+          if (!owner) valid = false;
+          errEmail.classList.toggle("show", !emailLooksValid(email));
+          if (!emailLooksValid(email)) valid = false;
+          if (!valid) return;
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Saving…";
+
+          fetch("https://formsubmit.co/ajax/rscarlett@netaesthetics.com", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              salonName: salon,
+              ownerName: owner,
+              email: email,
+              city: cityInput.value,
+              phone: phoneInput.value.trim(),
+              note: noteField.value.trim(),
+              _subject: "BetterSalons claim / waitlist signup"
+            })
+          }).then(function (res) {
+            if (res.status === 200) {
+              var first = owner.split(/\s+/)[0] || "friend";
+              var cityPhrase = cityInput.value === "Somewhere else"
+                ? "as new cities are announced"
+                : "as " + cityInput.value + " gets ready to open";
+              successText.textContent = "Thank you, " + first + ". We saved the claim for " + salon + " and will write to " + email + " " + cityPhrase + ".";
+              form.hidden = true;
+              successPanel.hidden = false;
+            } else {
+              throw new Error("Request failed");
+            }
+          }).catch(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = SUBMIT_LABEL;
+          });
+        });
+
+        document.getElementById("add-another").addEventListener("click", function () {
+          form.reset();
+          errSalon.classList.remove("show");
+          errOwner.classList.remove("show");
+          errEmail.classList.remove("show");
+          submitBtn.disabled = false;
+          submitBtn.textContent = SUBMIT_LABEL;
+          successPanel.hidden = true;
+          form.hidden = false;
+        });
+      })();
+    </script>
+  </body>
+</html>
